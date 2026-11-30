@@ -1,0 +1,72 @@
+---
+/**
+ * Brand mark used in the header and footer.
+ *
+ * Swapping in the real logo: add the file at `src/assets/logo.svg`. It is
+ * picked up automatically on the next build and replaces the typeset wordmark
+ * below. The logo sits on the dark Ink background, so it needs light artwork.
+ * Adjust LOGO_HEIGHT if it should be larger or smaller.
+ */
+import type { ImageMetadata } from 'astro';
+import ArrowIcon from './ArrowIcon.astro';
+import { site } from '../content/site';
+
+const LOGO_HEIGHT = 32;
+
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/logo.svg', { eager: true });
+const logo = Object.values(found)[0]?.default;
+const { wordmark, name } = site.company;
+---
+
+{
+  logo ? (
+    <img
+      class="logo-image"
+      src={logo.src}
+      alt={name}
+      height={LOGO_HEIGHT}
+      width={Math.round((logo.width / logo.height) * LOGO_HEIGHT)}
+    />
+  ) : (
+    <span class="wordmark">
+      <span class="wordmark__icon">
+        <ArrowIcon size={20} />
+      </span>
+      <span class="wordmark__bold">{wordmark.bold}</span>
+      <span class="wordmark__regular">{wordmark.regular}</span>
+    </span>
+  )
+}
+
+<style>
+  .logo-image {
+    inline-size: auto;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .wordmark__icon {
+    display: inline-flex;
+    color: var(--accent);
+  }
+
+  .wordmark__bold {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--on-dark);
+  }
+
+  .wordmark__regular {
+    font-weight: 500;
+    color: var(--on-dark-muted);
+  }
+</style>

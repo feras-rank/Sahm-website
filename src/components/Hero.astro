@@ -1,0 +1,158 @@
+---
+import { site } from '../content/site';
+
+const { hero } = site;
+---
+
+<section class="hero on-ink" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero__main">
+      <div class="hero__copy">
+        <p class="label hero__label">{hero.label}</p>
+        <h1 id="hero-heading">{hero.heading}</h1>
+        <p class="lead hero__text">{hero.text}</p>
+        <div class="hero__actions">
+          <a class="button button--accent" href={hero.primary.href}>
+            {hero.primary.label}
+            <svg
+              class="flip-rtl"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M2 9h13M10 4l5 5-5 5"></path>
+            </svg>
+          </a>
+          <a class="link" href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
+      </div>
+
+      <div class="hero__graphic">
+        <svg viewBox="0 0 420 420" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="rgba(255,255,255,0.14)" stroke-width="1">
+            <path d="M120 30v360M210 30v360M300 30v360M30 120h360M30 210h360M30 300h360"></path>
+          </g>
+          <rect x="30" y="30" width="360" height="360" stroke="rgba(255,255,255,0.45)" stroke-width="1"></rect>
+          <g stroke="var(--accent)">
+            <path d="M82 338C214 338 256 164 334 86" stroke-width="7"></path>
+            <path d="M280 84h56v56" stroke-width="7" stroke-linecap="square"></path>
+            <circle cx="82" cy="338" r="15" stroke-width="1.5"></circle>
+          </g>
+          <circle cx="82" cy="338" r="7" fill="var(--accent)"></circle>
+          <text class="hero__graphic-label" x="110" y="368">{hero.graphic.start}</text>
+          <text class="hero__graphic-label" x="340" y="62" text-anchor="end">{hero.graphic.end}</text>
+        </svg>
+      </div>
+    </div>
+
+    <dl class="hero__facts">
+      {
+        hero.facts.map((fact) => (
+          <div class="hero__fact">
+            <dt class="label">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 48px);
+  }
+
+  .hero__main {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero__label {
+    color: var(--accent);
+    margin-block-end: 24px;
+  }
+
+  .hero__text {
+    max-inline-size: 36em;
+    margin-block-start: clamp(24px, 3vw, 36px);
+    color: var(--on-dark-secondary);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 32px;
+    margin-block-start: clamp(28px, 3.5vw, 44px);
+  }
+
+  .hero__graphic {
+    inline-size: 100%;
+    max-inline-size: 420px;
+    aspect-ratio: 1;
+  }
+
+  .hero__graphic svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .hero__graphic-label {
+    fill: var(--on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__facts {
+    display: grid;
+    gap: 20px 32px;
+    margin-block-start: clamp(48px, 7vw, 96px);
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--hairline-dark);
+  }
+
+  .hero__fact dt {
+    color: var(--on-dark-muted);
+  }
+
+  .hero__fact dd {
+    margin-block-start: 6px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 600px) {
+    .hero__facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 959px) {
+    .hero__graphic {
+      max-inline-size: min(100%, 320px);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero__main {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: clamp(40px, 5vw, 80px);
+    }
+
+    .hero__graphic {
+      justify-self: end;
+    }
+  }
+</style>
