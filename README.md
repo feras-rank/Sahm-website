@@ -55,10 +55,10 @@ All copy and settings are in **`src/content/site.ts`**.
 | To change | Do this |
 | --- | --- |
 | Any text | Edit `src/content/site.ts`. |
-| About stats | Set `about.stats[].value` (for example `'12+'`). A stat with `value: null` is hidden, and the whole row is hidden while all four are `null`. |
-| Social links | Set the URLs in `footer.follow.links`. Links with an empty `url` are hidden, and the "Follow" column is hidden while all are empty. |
+| About stats | Set `about.stats[].value` (for example `'12+'`). **The four values in the file now are placeholders, not real figures.** A stat with `value: null` is hidden, and the whole row is hidden while all four are `null`. |
+| Social links | Set the URLs in `footer.follow.links` and delete `placeholder: true`. **The links in the file now are placeholders that point at each platform's home page.** Links with an empty `url` are hidden, and the "Follow" column is hidden while all are empty. |
 | Partner logos | Add SVG, PNG, JPG, WebP or AVIF files to `src/assets/partners/`. They appear in file-name order, and the file name becomes the alt text (`acme-cloud.svg` reads as "Acme Cloud"). The Partners section is hidden while the folder has no images. |
-| Logo | Add the file at `src/assets/logo.svg`. It replaces the typeset wordmark in the header and footer automatically. Both sit on the dark background, so the artwork needs to be light. The display height is `LOGO_HEIGHT` in `src/components/Logo.astro`. |
+| Logo | Replace `src/assets/logo.svg`. It is used in the header and footer, which both sit on the dark background, so the artwork needs to be light. The display height is `LOGO_HEIGHT` in `src/components/Logo.astro`. If the file is removed, a typeset wordmark is shown instead. |
 | Share image | Replace `public/og.png` (1200 × 630). |
 | Favicon | Replace `public/favicon.svg`. |
 
@@ -86,6 +86,11 @@ src/
 - On light backgrounds the accent is never used for text. It is a fill with Ink text on top, or a colour on Ink.
 - Corners are square (2px radius on form inputs only). No shadows, and no gradients apart from the hero grid lines.
 - Fonts are self-hosted through Fontsource: Space Grotesk, Inter and JetBrains Mono.
+
+## Before going live
+
+- Replace the placeholder stats and social links in `src/content/site.ts` (search for `TODO`).
+- Set `PUBLIC_FORM_ENDPOINT` on the host, or the form will open the visitor's email app instead of sending.
 
 ## Notes
 
