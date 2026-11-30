@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../content/site';
+
+const { notFound } = site;
+---
+
+<Base title={notFound.title} description={notFound.text} index={false}>
+  <Header home="/" base="/" />
+  <main id="main" class="not-found on-ink">
+    <div class="container">
+      <p class="label not-found__label">{notFound.label}</p>
+      <h1>{notFound.heading}</h1>
+      <p class="lead not-found__text">{notFound.text}</p>
+      <a class="button button--accent" href={notFound.link.href}>{notFound.link.label}</a>
+    </div>
+  </main>
+  <Footer base="/" />
+</Base>
+
+<style>
+  .not-found {
+    padding-block: clamp(64px, 10vw, 140px) clamp(96px, 14vw, 180px);
+  }
+
+  .not-found__label {
+    color: var(--accent);
+    margin-block-end: 24px;
+  }
+
+  .not-found h1 {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  }
+
+  .not-found__text {
+    max-inline-size: 32em;
+    margin-block: 28px 40px;
+    color: var(--on-dark-secondary);
+  }
+</style>

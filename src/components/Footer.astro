@@ -1,0 +1,140 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../content/site';
+
+interface Props {
+  /** Prefix for the anchor links, so they also work from other pages. */
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const { footer, company } = site;
+
+// Social links without a URL are left out; the column goes if none remain.
+const social = footer.follow.links.filter((link) => link.url.trim() !== '');
+const copyright = footer.copyright.replace('{year}', String(new Date().getFullYear()));
+---
+
+<footer class="site-footer surface-ink">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo />
+        <p>{company.tagline}</p>
+      </div>
+
+      <nav aria-labelledby="footer-site">
+        <h2 id="footer-site" class="label">{footer.site.heading}</h2>
+        <ul>
+          {
+            footer.site.links.map((link) => (
+              <li>
+                <a href={`${base}${link.href}`}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {
+        social.length > 0 && (
+          <nav aria-labelledby="footer-follow">
+            <h2 id="footer-follow" class="label">
+              {footer.follow.heading}
+            </h2>
+            <ul>
+              {social.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      <div>
+        <h2 class="label">{footer.reach.heading}</h2>
+        <ul>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><address>{footer.reach.address}</address></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="site-footer__legal">{copyright}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(56px, 7vw, 88px) 32px;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__brand p {
+    margin-block-start: 16px;
+    color: var(--on-dark-secondary);
+  }
+
+  .site-footer h2 {
+    margin-block-end: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    color: var(--on-dark-muted);
+  }
+
+  .site-footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--on-dark);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer li a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .site-footer address {
+    padding-block: 10px;
+    color: var(--on-dark-secondary);
+  }
+
+  .site-footer__legal {
+    margin-block-start: clamp(48px, 6vw, 72px);
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--hairline-dark);
+    font-size: 0.875rem;
+    color: var(--on-dark-muted);
+  }
+
+  @media (min-width: 900px) {
+    /* One row: the brand takes two shares, each remaining column one. */
+    .site-footer__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .site-footer__brand {
+      grid-column: span 2;
+    }
+  }
+</style>
