@@ -1,0 +1,98 @@
+---
+import { site } from '../content/site';
+
+const { services } = site;
+---
+
+<section id="services" class="section surface-paper" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="services__intro">
+      <div>
+        <p class="label services__label">{services.label}</p>
+        <h2 id="services-heading">{services.heading}</h2>
+      </div>
+      <p class="lead services__text">{services.text}</p>
+    </div>
+
+    <ol class="services__grid">
+      {
+        services.items.map((item, i) => (
+          <li class="service">
+            <span class="label service__number" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="service__body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services__intro {
+    display: grid;
+    gap: 24px;
+  }
+
+  .services__label {
+    color: var(--on-light-muted);
+    margin-block-end: 20px;
+  }
+
+  .services__text {
+    max-inline-size: 30em;
+    color: var(--on-light-secondary);
+  }
+
+  /* The hairlines are the grid's own background showing through 1px gaps. */
+  .services__grid {
+    display: grid;
+    gap: 1px;
+    margin-block-start: clamp(40px, 6vw, 72px);
+    padding: 1px;
+    background: var(--hairline-light);
+  }
+
+  .service {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-block-size: clamp(220px, 24vw, 300px);
+    padding: clamp(24px, 2.6vw, 32px);
+    background: var(--paper);
+  }
+
+  .service__number {
+    color: var(--on-light-muted);
+  }
+
+  .service__body p {
+    margin-block-start: 12px;
+    color: var(--on-light-secondary);
+  }
+
+  @media (min-width: 640px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .services__intro {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: end;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

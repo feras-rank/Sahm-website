@@ -1,0 +1,100 @@
+---
+import { site } from '../content/site';
+
+const { about } = site;
+
+// Only stats with a real value are shown. Numbers are never made up here.
+const stats = about.stats.filter(
+  (stat) => typeof stat.value === 'string' && stat.value.trim() !== '',
+);
+---
+
+<section id="about" class="section surface-paper" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about__main">
+      <div>
+        <p class="label about__label">{about.label}</p>
+        <h2 id="about-heading">{about.heading}</h2>
+      </div>
+      <div class="about__body">
+        {about.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+        <a class="link" href={about.link.href}>{about.link.label}</a>
+      </div>
+    </div>
+
+    {
+      stats.length > 0 && (
+        <dl class="about__stats" style={`--stat-count: ${stats.length}`}>
+          {stats.map((stat) => (
+            <div class="about__stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .about__main {
+    display: grid;
+    gap: 32px;
+  }
+
+  .about__label {
+    color: var(--on-light-muted);
+    margin-block-end: 20px;
+  }
+
+  .about__body {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-inline-size: 36em;
+    color: var(--on-light-secondary);
+  }
+
+  .about__body .link {
+    color: var(--on-light);
+  }
+
+  .about__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-block-start: clamp(48px, 7vw, 88px);
+    padding-block-start: 32px;
+    border-block-start: 1px solid var(--hairline-light);
+  }
+
+  .about__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .about__stat dd {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .about__stat dt {
+    color: var(--on-light-muted);
+  }
+
+  @media (min-width: 900px) {
+    .about__main {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
+    }
+
+    .about__stats {
+      grid-template-columns: repeat(var(--stat-count), minmax(0, 1fr));
+    }
+  }
+</style>

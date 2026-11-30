@@ -1,0 +1,99 @@
+---
+/**
+ * Partner logos are read from `src/assets/partners/`. Drop SVG, PNG, JPG,
+ * WebP or AVIF files in that folder and they appear here in file-name order.
+ * The file name becomes the alt text: "acme-cloud.svg" reads as "Acme Cloud".
+ * While the folder holds no images, this section is not rendered at all.
+ */
+import type { ImageMetadata } from 'astro';
+import { site } from '../content/site';
+
+const { partners } = site;
+const LOGO_HEIGHT = 40;
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/partners/*.{svg,png,jpg,jpeg,webp,avif}',
+  { eager: true },
+);
+
+const logos = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, module]) => {
+    const file = path.split('/').pop() ?? '';
+    const name = file
+      .replace(/\.[^.]+$/, '')
+      .replace(/^\d+[-_]/, '')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\p{L}/gu, (letter) => letter.toUpperCase());
+    const image = module.default;
+    return {
+      name,
+      src: image.src,
+      width: Math.round((image.width / image.height) * LOGO_HEIGHT) || undefined,
+    };
+  });
+---
+
+{
+  logos.length > 0 && (
+    <section id="partners" class="section surface-tint" aria-labelledby="partners-heading">
+      <div class="container">
+        <div class="partners__intro">
+          <h2 id="partners-heading">{partners.heading}</h2>
+          <p class="lead">{partners.text}</p>
+        </div>
+        <ul class="partners__list">
+          {logos.map((logo) => (
+            <li>
+              <img
+                src={logo.src}
+                alt={logo.name}
+                height={LOGO_HEIGHT}
+                width={logo.width}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .partners__intro {
+    display: grid;
+    gap: 20px;
+  }
+
+  .partners__intro p {
+    max-inline-size: 32em;
+    color: var(--on-light-secondary);
+  }
+
+  .partners__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px clamp(32px, 6vw, 72px);
+    margin-block-start: clamp(40px, 5vw, 64px);
+    padding-block-start: 32px;
+    border-block-start: 1px solid var(--hairline-light);
+  }
+
+  .partners__list img {
+    inline-size: auto;
+    block-size: 40px;
+    max-inline-size: 180px;
+    object-fit: contain;
+  }
+
+  @media (min-width: 900px) {
+    .partners__intro {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: end;
+    }
+  }
+</style>

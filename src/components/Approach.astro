@@ -1,0 +1,82 @@
+---
+import { site } from '../content/site';
+
+const { approach } = site;
+---
+
+<section id="approach" class="section surface-accent" aria-labelledby="approach-heading">
+  <div class="container">
+    <p class="label approach__label">{approach.label}</p>
+    <h2 id="approach-heading" class="approach__heading">{approach.heading}</h2>
+    <p class="lead approach__text">{approach.text}</p>
+
+    <div class="approach__diagram" role="img" aria-label={approach.diagram.alt}>
+      <span class="label" aria-hidden="true">{approach.diagram.from}</span>
+      <span class="approach__line" aria-hidden="true">
+        <svg class="flip-rtl" width="12" height="16" viewBox="0 0 12 16" focusable="false">
+          <path d="M0 0l12 8-12 8z" fill="currentColor"></path>
+        </svg>
+      </span>
+      <span class="label" aria-hidden="true">{approach.diagram.to}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach__label {
+    margin-block-end: 24px;
+  }
+
+  .approach__heading {
+    max-inline-size: 16em;
+    font-size: var(--fs-h2-large);
+    line-height: 1;
+  }
+
+  .approach__text {
+    max-inline-size: 38em;
+    margin-block-start: clamp(24px, 3vw, 40px);
+  }
+
+  .approach__diagram {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 20px);
+    margin-block-start: clamp(48px, 7vw, 88px);
+  }
+
+  .approach__diagram .label {
+    flex: none;
+  }
+
+  /* A 2px Ink line that takes all the room left in the row. */
+  .approach__line {
+    position: relative;
+    flex: 1 1 auto;
+    min-inline-size: 32px;
+    block-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .approach__line::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0 6px;
+    inset-block-start: 7px;
+    block-size: 2px;
+    background: var(--ink);
+  }
+
+  .approach__line svg {
+    position: relative;
+  }
+
+  @media (max-width: 420px) {
+    .approach__diagram .label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+    }
+  }
+</style>
