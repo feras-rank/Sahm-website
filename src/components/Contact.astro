@@ -1,0 +1,287 @@
+---
+import { site } from '../content/site';
+
+const { contact, company } = site;
+const { form } = contact;
+
+// Set PUBLIC_FORM_ENDPOINT at build time to post the form as JSON
+// (Formspree-style). Without it the form opens a pre-filled email instead.
+const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT ?? '').trim();
+
+const config = {
+  endpoint,
+  email: company.email,
+  subject: form.mailSubject,
+  labels: {
+    name: form.name,
+    email: form.email,
+    company: form.company,
+    message: form.message,
+    submit: form.submit,
+    sending: form.sending,
+  },
+  messages: {
+    required: form.errors.required,
+    email: form.errors.email,
+    summary: form.errors.summary,
+    success: form.success,
+    failure: form.failure,
+    mailtoOpened: form.mailtoOpened,
+  },
+};
+---
+
+<section id="contact" class="section surface-paper contact" aria-labelledby="contact-heading">
+  <div class="container contact__layout">
+    <div class="contact__info">
+      <p class="label contact__label">{contact.label}</p>
+      <h2 id="contact-heading">{contact.heading}</h2>
+      <p class="lead contact__text">{contact.text}</p>
+
+      <dl class="contact__details">
+        <div>
+          <dt class="label">{contact.emailLabel}</dt>
+          <dd>
+            <a class="link contact__email" href={`mailto:${company.email}`}>{company.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">{contact.officeLabel}</dt>
+          <dd>
+            <address>
+              {contact.addressLines.map((line) => <span class="contact__line">{line}</span>)}
+            </address>
+            <a class="link" href={contact.mapsUrl} target="_blank" rel="noopener noreferrer">
+              {contact.mapsLabel}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="contact__card">
+      <form
+        id="contact-form"
+        class="form"
+        method="post"
+        action={endpoint || `mailto:${company.email}`}
+        enctype={endpoint ? undefined : 'text/plain'}
+        aria-label={form.title}
+      >
+        <div class="field">
+          <label for="cf-name">{form.name}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required />
+          <p class="field__error" id="cf-name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-email">{form.email}</label>
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            required
+          />
+          <p class="field__error" id="cf-email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="cf-company">
+            {form.company}
+            <span class="field__optional">({form.optional})</span>
+          </label>
+          <input id="cf-company" name="company" type="text" autocomplete="organization" />
+        </div>
+
+        <div class="field">
+          <label for="cf-message">{form.message}</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+          <p class="field__error" id="cf-message-error" hidden></p>
+        </div>
+
+        {/* Honeypot: hidden from people and assistive tech; bots tend to fill it in. */}
+        <div class="form__trap" aria-hidden="true">
+          <label for="cf-website">Leave this field empty</label>
+          <input id="cf-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button class="button button--ink form__submit" type="submit">{form.submit}</button>
+
+        <p class="form__status" data-form-status tabindex="-1" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline type="application/json" id="contact-form-config" set:html={JSON.stringify(config)} />
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+  initContactForm();
+</script>
+
+<style>
+  /* Separates Contact from the Paper section above it when Partners is hidden. */
+  .contact {
+    border-block-start: 1px solid var(--hairline-light);
+  }
+
+  .contact__layout {
+    display: grid;
+    gap: 48px;
+  }
+
+  .contact__label {
+    color: var(--on-light-muted);
+    margin-block-end: 20px;
+  }
+
+  .contact__text {
+    max-inline-size: 28em;
+    margin-block-start: 24px;
+    color: var(--on-light-secondary);
+  }
+
+  .contact__details {
+    display: grid;
+    gap: 28px;
+    margin-block-start: clamp(32px, 4vw, 48px);
+    padding-block-start: 28px;
+    border-block-start: 1px solid var(--hairline-light);
+  }
+
+  .contact__details dt {
+    color: var(--on-light-muted);
+    margin-block-end: 4px;
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__line {
+    display: block;
+  }
+
+  .contact__details address {
+    padding-block-start: 8px;
+    font-size: 1.0625rem;
+  }
+
+  .contact__card {
+    padding: clamp(20px, 3.4vw, 40px);
+    background: var(--white);
+    border: 1px solid var(--hairline-light);
+  }
+
+  .form {
+    display: grid;
+    gap: 20px;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+  }
+
+  .field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .field__optional {
+    margin-inline-start: 0.35em;
+    font-weight: 400;
+    color: var(--on-light-muted);
+  }
+
+  .field input,
+  .field textarea {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--on-light-muted);
+    border-radius: 2px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .field textarea {
+    min-block-size: 140px;
+    resize: vertical;
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+
+  .field input[aria-invalid='true'],
+  .field textarea[aria-invalid='true'] {
+    border-color: var(--ink);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+
+  [dir='rtl'] .field input[aria-invalid='true'],
+  [dir='rtl'] .field textarea[aria-invalid='true'] {
+    box-shadow: inset -4px 0 0 var(--accent);
+  }
+
+  .field__error {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .form__trap {
+    position: absolute;
+    inset-inline-start: -9999px;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .form__submit {
+    justify-self: start;
+    margin-block-start: 4px;
+  }
+
+  .form__submit[disabled] {
+    cursor: progress;
+    background: var(--on-light-muted);
+    color: var(--white);
+  }
+
+  .form__status {
+    padding: 14px 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .form__status[data-state='success'],
+  .form__status[data-state='info'] {
+    background: var(--paper-tint);
+    border-inline-start: 4px solid var(--ink);
+  }
+
+  /* Accent as a fill under Ink text, per the accent rule. */
+  .form__status[data-state='error'] {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  @media (min-width: 900px) {
+    .contact__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
+    }
+  }
+</style>
