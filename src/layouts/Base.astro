@@ -22,7 +22,10 @@ const { title = meta.title, description = meta.description, index = true } = Ast
 
 const canonical = meta.url;
 const ogImage = new URL(meta.ogImage, meta.url).href;
-const sameAs = footer.follow.links.map((link) => link.url).filter(Boolean);
+// Placeholder social links are left out of the structured data.
+const sameAs = footer.follow.links
+  .filter((link) => link.url.trim() !== '' && !link.placeholder)
+  .map((link) => link.url);
 
 const organization = {
   '@context': 'https://schema.org',

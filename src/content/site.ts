@@ -16,6 +16,8 @@ export interface SocialLink {
   label: string;
   /** Full URL. Leave empty to hide this link. */
   url: string;
+  /** True while `url` is a stand-in. Remove once the real profile URL is set. */
+  placeholder?: boolean;
 }
 
 const email = 'info@sahmtech.sa';
@@ -129,14 +131,16 @@ export const en = {
     ],
     link: { label: 'Work with us', href: '#contact' },
     /**
-     * Fill in real figures here. A stat with `value: null` is not shown, and
-     * the whole row is hidden while all four are null.
+     * TODO: PLACEHOLDER FIGURES. These four values are dummy numbers, not real
+     * ones. Replace them with the real figures before the site goes live.
+     * A stat with `value: null` is not shown, and the whole row is hidden
+     * while all four are null.
      */
     stats: [
-      { label: 'Years of experience', value: null },
-      { label: 'Success stories', value: null },
-      { label: 'Clients and partners', value: null },
-      { label: 'Experts and consultants', value: null },
+      { label: 'Years of experience', value: '10+' },
+      { label: 'Success stories', value: '50+' },
+      { label: 'Clients and partners', value: '30+' },
+      { label: 'Experts and consultants', value: '20+' },
     ] as Stat[],
   },
 
@@ -189,12 +193,16 @@ export const en = {
     },
     follow: {
       heading: 'Follow',
-      /** Add the full profile URLs. Links with an empty url are hidden. */
+      /**
+       * TODO: PLACEHOLDER LINKS. These point at each platform's home page, not
+       * at Sahm's profiles. Set the real profile URL and delete
+       * `placeholder: true`. Links with an empty url are hidden.
+       */
       links: [
-        { label: 'LinkedIn', url: '' },
-        { label: 'X', url: '' },
-        { label: 'Facebook', url: '' },
-        { label: 'YouTube', url: '' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/', placeholder: true },
+        { label: 'X', url: 'https://x.com/', placeholder: true },
+        { label: 'Facebook', url: 'https://www.facebook.com/', placeholder: true },
+        { label: 'YouTube', url: 'https://www.youtube.com/', placeholder: true },
       ] as SocialLink[],
     },
     reach: {
