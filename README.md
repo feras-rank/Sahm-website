@@ -1,1 +1,93 @@
-# Sahm-website
+# Sahm Solutions website
+
+Marketing site for [Sahm Solutions](https://sahmtech.sa), a technology consultancy in Riyadh.
+
+A single static page plus a 404 page, built with [Astro](https://astro.build), TypeScript and plain CSS. There is no UI framework and no client-side JavaScript apart from the contact form.
+
+## Run it
+
+Requires Node.js 22.23.4 or newer (the minimum for this Astro version).
+
+```sh
+npm install
+npm run dev        # local server at http://localhost:4321
+```
+
+## Build it
+
+```sh
+npm run build      # type-checks, then writes the static site to dist/
+npm run preview    # serves dist/ locally to check the production build
+```
+
+`npm run check` runs the type check on its own.
+
+## Deploy it
+
+The build output in `dist/` is plain static files, so any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3, or a regular web server).
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | 22 |
+| Environment variable | `PUBLIC_FORM_ENDPOINT` (optional, see below) |
+
+The site expects to be served from the root of `https://sahmtech.sa`. If the domain changes, update `site` in `astro.config.mjs`, `meta.url` in `src/content/site.ts` and the sitemap line in `public/robots.txt`.
+
+Configure the host to serve `dist/404.html` for unknown paths. Most static hosts do this automatically.
+
+## Contact form
+
+The form reads its endpoint from the environment variable `PUBLIC_FORM_ENDPOINT` **at build time**.
+
+- **Variable set:** the form sends a JSON `POST` (`name`, `email`, `company`, `message`, `_subject`) to that URL with `Accept: application/json`, then shows a success or error message. This is the format [Formspree](https://formspree.io) accepts, for example `https://formspree.io/f/abcdwxyz`. Any service that takes the same request works.
+- **Variable not set:** the form opens the visitor's email app with a message to `info@sahmtech.sa` already filled in.
+
+For local development, copy `.env.example` to `.env` and set the value there. On the host, add it as an environment variable and rebuild. The endpoint URL ends up in the public page source, which is normal for this kind of service, so do not put anything secret in it. `.env` files are ignored by git.
+
+The form also has a hidden honeypot field (`_gotcha`). Submissions that fill it in are dropped without being sent.
+
+## Editing content
+
+All copy and settings are in **`src/content/site.ts`**.
+
+| To change | Do this |
+| --- | --- |
+| Any text | Edit `src/content/site.ts`. |
+| About stats | Set `about.stats[].value` (for example `'12+'`). A stat with `value: null` is hidden, and the whole row is hidden while all four are `null`. |
+| Social links | Set the URLs in `footer.follow.links`. Links with an empty `url` are hidden, and the "Follow" column is hidden while all are empty. |
+| Partner logos | Add SVG, PNG, JPG, WebP or AVIF files to `src/assets/partners/`. They appear in file-name order, and the file name becomes the alt text (`acme-cloud.svg` reads as "Acme Cloud"). The Partners section is hidden while the folder has no images. |
+| Logo | Add the file at `src/assets/logo.svg`. It replaces the typeset wordmark in the header and footer automatically. Both sit on the dark background, so the artwork needs to be light. The display height is `LOGO_HEIGHT` in `src/components/Logo.astro`. |
+| Share image | Replace `public/og.png` (1200 × 630). |
+| Favicon | Replace `public/favicon.svg`. |
+
+### Adding Arabic later
+
+The copy is one object (`en`) in `src/content/site.ts`, and the layout uses logical CSS properties throughout, so it mirrors itself when the page direction is right-to-left. To add Arabic: copy the `en` object, translate it, set `lang: 'ar'` and `dir: 'rtl'`, add an Arabic font, and pass the chosen content object to the components from a new page such as `src/pages/ar/index.astro`.
+
+## Project layout
+
+```
+public/               favicon, share image, robots.txt
+src/
+  assets/             logo.svg (when added) and partners/ logos
+  components/         one component per page section
+  content/site.ts     all copy and settings
+  layouts/Base.astro  <head>, SEO tags, fonts, JSON-LD
+  pages/              index.astro and 404.astro
+  scripts/            contact form behaviour
+  styles/global.css   design tokens and base styles
+```
+
+## Design rules worth keeping
+
+- The accent colour is one variable, `--accent`, in `src/styles/global.css`.
+- On light backgrounds the accent is never used for text. It is a fill with Ink text on top, or a colour on Ink.
+- Corners are square (2px radius on form inputs only). No shadows, and no gradients apart from the hero grid lines.
+- Fonts are self-hosted through Fontsource: Space Grotesk, Inter and JetBrains Mono.
+
+## Notes
+
+- The year in the footer is set when the site is built, so rebuild in the new year to update it.
+- The sitemap is generated at `/sitemap-index.xml` on every build.
