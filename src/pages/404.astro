@@ -3,21 +3,22 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../content/site';
+import { root } from '../lib/paths';
 
 const { notFound } = site;
 ---
 
 <Base title={notFound.title} description={notFound.text} index={false}>
-  <Header home="/" base="/" />
+  <Header home={root} base={root} />
   <main id="main" class="not-found on-ink">
     <div class="container">
       <p class="label not-found__label">{notFound.label}</p>
       <h1>{notFound.heading}</h1>
       <p class="lead not-found__text">{notFound.text}</p>
-      <a class="button button--accent" href={notFound.link.href}>{notFound.link.label}</a>
+      <a class="button button--accent" href={root}>{notFound.link.label}</a>
     </div>
   </main>
-  <Footer base="/" />
+  <Footer base={root} />
 </Base>
 
 <style>

@@ -24,18 +24,21 @@ npm run preview    # serves dist/ locally to check the production build
 
 ## Deploy it
 
-The build output in `dist/` is plain static files, so any static host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3, or a regular web server).
+The site deploys to **GitHub Pages** through `.github/workflows/deploy.yml`. Every push to `main` builds and publishes it.
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node version | 22 |
-| Environment variable | `PUBLIC_FORM_ENDPOINT` (optional, see below) |
+One-time setup:
 
-The site expects to be served from the root of `https://sahmtech.sa`. If the domain changes, update `site` in `astro.config.mjs`, `meta.url` in `src/content/site.ts` and the sitemap line in `public/robots.txt`.
+1. In the repo, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+2. Push to `main`, or run the "Deploy to GitHub Pages" workflow by hand from the **Actions** tab.
+3. To use the real domain, enter `sahmtech.sa` under **Settings → Pages → Custom domain**, add the DNS records GitHub lists, then tick **Enforce HTTPS**.
 
-Configure the host to serve `dist/404.html` for unknown paths. Most static hosts do this automatically.
+Until a custom domain is set, the site is served from `https://feras-rank.github.io/Sahm-website/`. The workflow passes that sub-folder to the build, so the same code works at both addresses.
+
+To set the form endpoint, add a repository **variable** named `PUBLIC_FORM_ENDPOINT` under **Settings → Secrets and variables → Actions → Variables**, then re-run the workflow.
+
+Any other static host also works: build with `npm run build` on Node 22 and publish the `dist` folder.
+
+If the domain changes, update `site` in `astro.config.mjs`, `meta.url` in `src/content/site.ts` and the sitemap line in `public/robots.txt`.
 
 ## Contact form
 
